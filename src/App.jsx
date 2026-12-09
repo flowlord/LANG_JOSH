@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
-import { MetalFx, MetalText, MetalBadge } from 'metal-fx';
+import { MetalFx } from 'metal-fx';
 import { ThinkingOrb } from 'thinking-orbs';
 import { traduire } from './translate.js';
-
-const FONT_TITLE = '600 34px/1.2 Orbitron, Inter, system-ui, sans-serif';
-const FONT_BADGE = '600 14px/1 Inter, system-ui, sans-serif';
 
 export default function App() {
   const [dico, setDico] = useState(null);
@@ -73,13 +70,6 @@ export default function App() {
       )}
 
       <section className="container">
-        <header className="header">
-          <MetalText font={FONT_TITLE} color="#E2E2E2" strength={1}>
-            LANG JOSH
-          </MetalText>
-          <p className="subtitle">ORIGINE INCONNUE • VERSION 2035</p>
-          <MetalBadge strength={1} textColor="#000">336k</MetalBadge>
-        </header>
 
         {status && <div className={`status ${status.type}`}>{status.msg}</div>}
         {loadError && (
@@ -108,13 +98,13 @@ export default function App() {
         <div className="actions">
           <MetalFx preset="silver" strength={0.45} variant="button">
             <button className="btn" onClick={versJosh} disabled={!ready}>
-              → Traduire en JOSH
+              Traduire en JOSH
             </button>
           </MetalFx>
 
           <MetalFx preset="silver" strength={0.45} variant="button">
             <button className="btn" onClick={versFr} disabled={!ready}>
-              ← Traduire en Français
+              Traduire en Français
             </button>
           </MetalFx>
 
