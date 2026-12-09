@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react';
-import { MetalFx } from 'metal-fx';
+import { MetalFx, MetalText } from 'metal-fx';
 import { ThinkingOrb } from 'thinking-orbs';
 import { traduire } from './translate.js';
 
 export default function App() {
+  const FONT_TITLE = '600 34px/1.2 Orbitron, Inter, system-ui, sans-serif';
+
   const [dico, setDico] = useState(null);
   const [dicoInv, setDicoInv] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -70,6 +72,11 @@ export default function App() {
       )}
 
       <section className="container">
+        <header className="header">
+          <MetalText font={FONT_TITLE} color="#E2E2E2" strength={1}>
+            LANG JOSH
+          </MetalText>
+        </header>
 
         {status && <div className={`status ${status.type}`}>{status.msg}</div>}
         {loadError && (
