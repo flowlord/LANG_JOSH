@@ -25,6 +25,12 @@ body {
 
 .header { display: flex; justify-content: center; }
 
+.title-fallback {
+  font: 600 34px/1.2 Orbitron, Inter, system-ui, sans-serif;
+  background: linear-gradient(180deg, #ffffff 0%, #9a9a9a 50%, #e6e6e6 52%, #bdbdbd 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
 .container {
   width: 100%;
   max-width: 1100px;
@@ -73,8 +79,8 @@ textarea::placeholder { color: #555; }
 /* Les boutons restent noirs, le métal vient du MetalFx qui les entoure. */
 .btn {
   padding: 14px 28px;
-  background: linear-gradient(180deg, #f6f6f6 0%, #c9c9c9 48%, #8e8e8e 52%, #d8d8d8 100%);
-  color: #000;
+  background: linear-gradient(180deg, #2b2b2b 0%, #141414 100%);
+  color: #e2e2e2;
   border: none;
   border-radius: 999px;
   font: 600 15px/1 Inter, system-ui, sans-serif;

@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { MetalFx, MetalText } from 'metal-fx';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { MetalFx, MetalText, useMetalBend, isMetalFxSupported } from 'metal-fx';
 import { ThinkingOrb } from 'thinking-orbs';
 import { traduire } from './translate.js';
 
@@ -13,6 +13,14 @@ export default function App() {
   const [francais, setFrancais] = useState('Bonjour le monde');
   const [fictif, setFictif] = useState('');
   const [status, setStatus] = useState(null);
+
+  // Sans WebGL, MetalText se dessine mal : on passe au titre CSS de secours.
+  const metalOk = useMemo(() => isMetalFxSupported(), []);
+
+  // Références des boutons : chacun reflète le bouton voisin.
+  const refJosh = useRef(null);
+  const refFr = useRef(null);
+  const refCopy = useRef(null);
 
   const notify = (msg, type) => {
     setStatus({ msg, type });
@@ -73,9 +81,13 @@ export default function App() {
 
       <section className="container">
         <header className="header">
-          <MetalText font={FONT_TITLE} color="#E2E2E2" strength={1}>
-            LANG JOSH
-          </MetalText>
+          {metalOk ? (
+            <MetalText font={FONT_TITLE} color="#E2E2E2" strength={1}>
+              LANG JOSH
+            </MetalText>
+          ) : (
+            <h1 className="title-fallback">LANG JOSH</h1>
+          )}
         </header>
 
         {status && <div className={`status ${status.type}`}>{status.msg}</div>}
@@ -103,26 +115,41 @@ export default function App() {
         </div>
 
         <div className="actions">
-          <MetalFx preset="silver" strength={0.45} variant="button">
-            <button className="btn" onClick={versJosh} disabled={!ready}>
-              Traduire en JOSH
-            </button>
-          </MetalFx>
+          <MetalButton btnRef={refJosh} targets={[refFr]} onClick={versJosh} disabled={!ready}>
+            Traduire en JOSH
+          </MetalButton>
 
-          <MetalFx preset="silver" strength={0.45} variant="button">
-            <button className="btn" onClick={versFr} disabled={!ready}>
-              Traduire en Français
-            </button>
-          </MetalFx>
+          <MetalButton btnRef={refFr} targets={[refCopy]} onClick={versFr} disabled={!ready}>
+            Traduire en Français
+          </MetalButton>
 
-          <MetalFx preset="silver" strength={0.45} variant="button">
-            <button className="btn" onClick={copier} disabled={!ready}>
-              Copier
-            </button>
-          </MetalFx>
+          <MetalButton btnRef={refCopy} targets={[refJosh]} onClick={copier} disabled={!ready}>
+            Copier
+          </MetalButton>
         </div>
       </section>
     </main>
+  );
+}
+
+// Bouton métal : MetalFx + effet de creusement suivant le curseur.
+function MetalButton({ btnRef, targets = [], onClick, disabled, children }) {
+  const wrapRef = useRef(null);
+  useMetalBend(wrapRef); // cursor-driven liquid dent
+
+  return (
+    <MetalFx
+      ref={wrapRef}
+      preset="chromatic"
+      theme="dark"
+      strength={0.63}
+      innerShadow
+      reflectionTargets={targets}
+    >
+      <button ref={btnRef} className="btn" onClick={onClick} disabled={disabled}>
+        {children}
+      </button>
+    </MetalFx>
   );
 }
 
