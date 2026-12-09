@@ -1,0 +1,105 @@
+:root {
+  --ink: #000;
+  --metal: #e2e2e2;
+  --muted: #8a8a8a;
+  --line: #2a2a2a;
+  color-scheme: dark;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body { background: var(--ink); color: var(--metal); }
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.header { text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
+
+.subtitle {
+  display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center;
+  font-size: 12px; letter-spacing: 0.18em; color: var(--muted);
+}
+
+.boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.box { display: flex; flex-direction: column; gap: 10px; }
+
+.box-title {
+  font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--metal);
+}
+
+textarea {
+  width: 100%;
+  min-height: 260px;
+  padding: 16px;
+  background: #050505;
+  color: var(--metal);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: 15px/1.6 Inter, system-ui, sans-serif;
+  resize: vertical;
+}
+textarea:focus { outline: none; border-color: var(--metal); }
+textarea::placeholder { color: #555; }
+
+.actions {
+  display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+}
+
+/* Les boutons restent noirs, le métal vient du MetalFx qui les entoure. */
+.btn {
+  padding: 14px 28px;
+  background: transparent;
+  color: #000;
+  border: none;
+  border-radius: 999px;
+  font: 600 15px/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.status {
+  position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 500;
+  padding: 10px 14px; background: #000;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+.status.success { color: var(--metal); }
+.status.error { color: #ff8a8a; border-color: #5a2a2a; }
+
+.muted { color: var(--muted); font-size: 14px; }
+
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.9);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.overlay-card { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+@media (max-width: 768px) {
+  .boxes { grid-template-columns: 1fr; }
+}
