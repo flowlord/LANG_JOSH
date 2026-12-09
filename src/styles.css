@@ -71,7 +71,7 @@ textarea::placeholder { color: #555; }
 /* Les boutons restent noirs, le métal vient du MetalFx qui les entoure. */
 .btn {
   padding: 14px 28px;
-  background: transparent;
+  background: linear-gradient(180deg, #f6f6f6 0%, #c9c9c9 48%, #8e8e8e 52%, #d8d8d8 100%);
   color: #000;
   border: none;
   border-radius: 999px;
